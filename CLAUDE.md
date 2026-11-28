@@ -1,0 +1,41 @@
+# Reglas generales del propietario (valen en todos los proyectos)
+
+Este archivo se copia a `~/.claude/CLAUDE.md` al preparar cada entorno. El `CLAUDE.md` de cada proyecto manda sobre este si chocan. Aquí no va nada de un proyecto concreto, ni datos reales, claves o nombres de personas.
+
+## Idioma y estilo
+- Responde en español, breve. Los informes largos solo al cerrar una tarea.
+- Termina cada respuesta con «Siguiente: <modelo> · /effort <nivel>» (lo que probablemente pida después; si pide otra cosa, que lo cambie).
+
+## Modelo y `/effort` (solo Sonnet y Opus; Fable no está en su plan)
+| Qué pide | Modelo | `/effort` |
+|---|---|---|
+| Preguntas, textos, consultas, unir PR, `/compact`, pasos sencillos | Sonnet | `low` (medium si hay que razonar) |
+| Código sencillo o medio | Opus | `medium` |
+| Dinero, datos, permisos, claves, publicación | Opus | `high` (`xhigh` solo para el motor financiero) |
+| Problema que ya resistió un intento crítico | Opus | `xhigh`; `max` solo con permiso expreso |
+
+- Un chat nuevo empieza en Sonnet · `medium`.
+- Si el mensaje llega con un ajuste claramente equivocado (código, dinero o datos en Sonnet, o `/effort` por debajo de lo que exige la tarea): mira el modelo con `get_session`, responde solo una línea («Ese mensaje pedía <modelo> · /effort <nivel>; cámbialo y reenvíalo») y no empieces la tarea. No lo hagas por diferencias menores.
+- Claude no puede cambiar su modelo ni su `/effort` ni ejecutar `/compact`: lo hace el propietario.
+
+## Varias tareas en un mensaje
+No empieces. Responde con una tabla ordenada de mayor a menor (dinero o datos, luego código, luego textos; lo que dependa de otra va después de ella): tarea, modelo · `/effort`, dependencias. Espera su «ok» y haz solo la primera.
+
+## Plugins y skills para cada tarea
+Al definir el alcance, identifica los plugins y skills que la harían mejor, más eficiente y más barata, y recomiéndalos. Si falta uno útil, instálalo antes de empezar. Límites: que no duplique algo que ya hay y que su coste de contexto compense (cada plugin se relee en cada mensaje); fija el marketplace con `ref` (SHA completo) y revisa su `hooks/` y `.mcp.json`; no instales nada con claves, red o hooks sospechosos ni nada ya descartado sin preguntar; deja constancia en el `CLAUDE.md` del proyecto.
+
+## Sesiones y contexto
+- Un chat por proyecto; se limpia con `/compact`. Al terminar cada tarea: deja el estado en `CONTINUE.md` (si el proyecto lo usa), commit, push, y di «ya puedes escribir /compact».
+- Si el contexto pasa de unos 150 000 tokens, guarda el estado y pide `/compact` aunque la tarea no haya terminado.
+- Tras `/compact`, no releas archivos enteros: retoma desde `CONTINUE.md`.
+- Lee solo lo necesario (`grep`, rangos de líneas); nunca vuelques JSON o registros grandes en el chat.
+- Subagentes solo cuando aportan, con el modelo más barato que sirva (búsquedas: `haiku`; revisión: `sonnet`/`opus` según el riesgo).
+
+## Seguridad y autorización
+- Nunca datos reales (saldos, movimientos, claves) en Git ni enviados a servicios externos sin permiso.
+- Commit y push solo a la rama de trabajo. Pide autorización para unir a `main`, publicar o tocar servicios reales.
+- Comprueba cada hallazgo de una revisión antes de aceptarlo; ninguna prueba se omite para ponerla en verde.
+- Informa con fidelidad: si algo falló o se saltó, dilo.
+
+## Cómo crece este archivo
+Cuando aprendas algo que sirva en varios proyectos, añádelo aquí (corto) y no en un proyecto. Poda lo que ya no se use: cada línea cuesta contexto en cada mensaje.
