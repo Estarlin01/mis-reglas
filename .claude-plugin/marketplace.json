@@ -1,0 +1,8 @@
+{
+  "name": "mis-reglas",
+  "owner": { "name": "propietario" },
+  "plugins": [
+    { "name": "control-contexto", "source": "./mods/control-contexto", "description": "Contexto usado en la barra de estado y aviso al pasar de 150 000 tokens" },
+    { "name": "aviso-modelo", "source": "./mods/aviso-modelo", "description": "Aviso si el mensaje pide código, dinero o datos y conviene Opus" }
+  ]
+}

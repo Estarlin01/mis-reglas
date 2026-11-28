@@ -24,8 +24,8 @@ Regla: solo se conserva lo que está en Git o en Notion. `~/.claude` y todo el c
 ## Perdido o sin terminar
 | Qué | Estado | Qué hacer |
 |---|---|---|
-| Mod `control-contexto` (barra de contexto, aviso a 150 000 tokens) | Solo vivía en un contenedor; no hay código guardado | Recrear y guardar en `mis-reglas/mods/` |
-| Mod `aviso-modelo` (aviso por palabras clave; sin probar) | Igual | Recrear y guardar |
+| Mod `control-contexto` (barra de contexto, aviso a 150 000 tokens) | Recreado en `mods/` (28 nov) | Lo instala el script del entorno |
+| Mod `aviso-modelo` (aviso por palabras clave) | Recreado en `mods/` (28 nov) | Lo instala el script del entorno |
 | `~/.claude/CLAUDE.md` del Mac | Tiene una versión improvisada de 11 líneas | Cambiarla por la de `mis-reglas` (41 líneas) |
 | Commit `79e1950` (regla de recomendar e instalar plugins) | En la rama `claude/dazzling-goldberg-wjs3xv`, no en `main` | Unir a `main` con autorización |
 | Prueba del script en sesión nueva sin `mis-reglas` adjunto | Sin resultado | Repetir la prueba |
