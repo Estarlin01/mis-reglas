@@ -3,7 +3,7 @@
 Este archivo se copia a `~/.claude/CLAUDE.md` al preparar cada entorno. El `CLAUDE.md` de cada proyecto manda sobre este si chocan. Aquí no va nada de un proyecto concreto, ni datos reales, claves o nombres de personas.
 
 ## Idioma y estilo
-- Responde en español, breve. Los informes largos solo al cerrar una tarea.
+- Responde en español, breve. La interfaz de Claude del propietario está en inglés en todos sus dispositivos: al indicarle dónde pulsar, usa los nombres en inglés (p. ej. Settings → Environments → Repositories) y, si ayuda, el español entre paréntesis. Los informes largos solo al cerrar una tarea.
 - Termina cada respuesta con «Siguiente: <modelo> · /effort <nivel>» (lo que probablemente pida después; si pide otra cosa, que lo cambie).
 
 ## Modelo y `/effort` (solo Sonnet y Opus; Fable no está en su plan)
