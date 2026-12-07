@@ -9,6 +9,8 @@ Formato: una línea, con fecha y de dónde salió. Solo lo que sirve en otros pr
 - (26 nov 2026) Codex no lee `CLAUDE.md`, solo `AGENTS.md`: las reglas comunes viven en `AGENTS.md` y `CLAUDE.md` remite a él; en cada encargo se copian a Codex las reglas del proyecto que afecten a la tarea.
 - (26 nov 2026) La sesión de Codex se pierde al cerrarse un contenedor nuevo: comprobar `codex login status` al empezar, antes de pedir un código.
 
+- (29 nov 2026) El flujo de Codex por niveles se copió entero de Mi Finanzas a Finca Plátano. Duplicar tablas en cada repo hace que un cambio de reglas llegue a un sitio y no a otro: lo común vive en `docs/ECONOMIA.md` y cada proyecto conserva solo lo propio.
+
 ## Revisiones y calidad
 - (26 nov 2026) La revisión contra una base solo ve lo que está en commits: commit antes de revisar, y comparar contra `origin/<rama-base>`, no contra un `main` local viejo.
 - (26 nov 2026) Comprobar cada hallazgo antes de aceptarlo. Un hallazgo se puede descartar con motivo (p. ej. un límite propuesto que dañaba el rendimiento) y se anota como descartado en el informe.
