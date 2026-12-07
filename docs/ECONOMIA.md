@@ -38,6 +38,6 @@ Por qué (medido el 29 nov 2026): Sol `high` rinde como Opus `high` o algo más 
 - `review` y `adversarial-review` **gastan cuota sin dejar registro**: tras varias, la lectura se queda corta (la ventana de 5 h se agotó tras 4 revisiones con Astra).
 - No encadenes rondas de revisión por detalles menores: una ronda completa, verificar las correcciones, y lo menor queda como pendiente.
 - Después de la primera revisión con Astra, revisa las correcciones con Sol (salvo nivel 4).
-- Una tarea programada diaria con el modelo grande costaba ~30 veces más al mes que con Sonnet; con control de copia, Sonnet basta.
+- Una tarea programada diaria con el modelo grande costaba casi el doble por corrida que con Sonnet (≈0,90 frente a ≈0,49 USD del plan en una medición del 23 nov 2026); con control de copia, Sonnet basta.
 - Por defecto en `~/.codex/config.toml`: Sol · `medium`. No pongas `review_model` ahí: mandaría sobre `--model`. `review` no acepta `--effort`.
 - Distingue en el informe el modelo **pedido** del **comprobado** (el registro de la sesión de Codex da `model` y `effort` del turno; las revisiones no dejan registro).
