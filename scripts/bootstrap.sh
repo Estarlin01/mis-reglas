@@ -7,13 +7,23 @@
 #   MR_CODEX=1   instala Codex (@openai/codex) si falta
 #   MR_MODS=0    no instala los mods de Claude Code
 set -u
-RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Si se ejecuta por tubería (curl ... | bash) no hay ruta de script: se clona el repositorio a una carpeta temporal.
+FUENTE="${BASH_SOURCE[0]:-}"
+if [ -n "$FUENTE" ] && [ -f "$(dirname "$FUENTE")/../CLAUDE.md" ]; then
+  RAIZ="$(cd "$(dirname "$FUENTE")/.." && pwd)"
+else
+  RAIZ="$(mktemp -d)/mis-reglas"
+  if ! git clone -q --depth 1 https://github.com/Estarlin01/mis-reglas "$RAIZ" 2>/dev/null; then
+    echo "mis-reglas: no se pudo descargar el repositorio (revisa la red)"; exit 0
+  fi
+fi
 CLAUDE_DIR="${HOME}/.claude"
 CODEX_DIR="${HOME}/.codex"
 AVISOS=0
 
 copiar() { # origen destino  (guarda una copia .bak una sola vez si el destino era distinto)
   local origen="$1" destino="$2"
+  if [ ! -f "$origen" ]; then echo "  aviso: falta $origen; no se copió $destino"; AVISOS=1; return 0; fi
   mkdir -p "$(dirname "$destino")"
   if [ -f "$destino" ] && ! cmp -s "$origen" "$destino" && [ ! -f "${destino}.bak" ]; then
     cp "$destino" "${destino}.bak"
