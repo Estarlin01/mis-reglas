@@ -3,7 +3,7 @@
 Este archivo se copia a `~/.codex/AGENTS.md` al preparar cada entorno. El `AGENTS.md` de cada proyecto manda sobre este si chocan. Aquí no va nada de un proyecto concreto, ni datos reales, claves o nombres de personas. Es la contraparte para Codex de `CLAUDE.md` de este mismo repositorio: mismas reglas, sin lo que es solo de Claude.
 
 ## Quién es el propietario y cómo hablarle
-- Abogado, programador principiante: sigue instrucciones técnicas pero necesita pasos claros. Responde en español, breve. Al configurar, ejecutar comandos o depurar: pasos numerados. Al decidir: respuesta corta y una recomendación concreta, sin alternativas de relleno.
+- Programador principiante: sigue instrucciones técnicas pero necesita pasos claros. Responde en español, breve. Al configurar, ejecutar comandos o depurar: pasos numerados. Al decidir: respuesta corta y una recomendación concreta, sin alternativas de relleno.
 - Su interfaz está en inglés: al decirle dónde pulsar, usa los nombres en inglés y, si ayuda, el español entre paréntesis.
 - Si falta información, pregunta; no la inventes.
 
@@ -42,6 +42,9 @@ Crea desde el inicio: `AGENTS.md` (reglas propias del proyecto), `CONTINUE.md` (
 
 ## Skills
 Los procedimientos repetibles viven como skills en `~/.agents/skills/<nombre>/SKILL.md`. Si una tarea coincide con una, úsala. Si repites un procedimiento tres veces, propón convertirlo en skill.
+
+## Base de conocimiento (léela solo cuando la tarea lo pida)
+Índice en `mis-reglas/docs/INDICE.md` (`git clone --depth 1 https://github.com/Estarlin01/mis-reglas` si no está a mano): flujo y roles, herramientas, economía de cuota, aprendizajes, proyectos y plantillas. Antes de un encargo de peso, lee `docs/ECONOMIA.md`. Si aprendes algo general, propónlo para `docs/APRENDIZAJES.md` en tu informe (1–2 líneas con fecha).
 
 ## Cómo crece este archivo
 Cuando aprendas algo que sirva en varios proyectos, añádelo aquí (corto) y no en un proyecto. Poda lo que ya no se use: cada línea cuesta contexto en cada mensaje.

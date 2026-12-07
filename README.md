@@ -22,3 +22,7 @@ Instalar (el script del entorno lo hace solo):
     claude plugin marketplace add <carpeta de mis-reglas>
     claude plugin install control-contexto@mis-reglas --scope user
     claude plugin install aviso-modelo@mis-reglas --scope user
+
+## Base de conocimiento
+
+`docs/INDICE.md` organiza lo aprendido: flujo y roles, herramientas, economía de cuota, aprendizajes y proyectos. `plantillas/` trae los archivos base para un proyecto nuevo. Repositorio público: nunca datos reales ni privados.

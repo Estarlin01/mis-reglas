@@ -37,5 +37,8 @@ Al definir el alcance, identifica los plugins y skills que la harían mejor, má
 - Comprueba cada hallazgo de una revisión antes de aceptarlo; ninguna prueba se omite para ponerla en verde.
 - Informa con fidelidad: si algo falló o se saltó, dilo.
 
+## Base de conocimiento (léela solo cuando la tarea lo pida)
+Índice en `mis-reglas/docs/INDICE.md` (clónalo con `git clone --depth 1 https://github.com/Estarlin01/mis-reglas` si no está a mano): flujo y roles, herramientas, economía de cuota, aprendizajes, proyectos y plantillas de proyecto nuevo. Antes de delegar en Codex, elegir plugins o publicar, lee el documento correspondiente. Al cerrar una tarea, si aprendiste algo general, añádelo (1–2 líneas con fecha) a `docs/APRENDIZAJES.md` en una rama y abre un PR.
+
 ## Cómo crece este archivo
 Cuando aprendas algo que sirva en varios proyectos, añádelo aquí (corto) y no en un proyecto. Poda lo que ya no se use: cada línea cuesta contexto en cada mensaje.
