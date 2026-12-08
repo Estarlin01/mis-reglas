@@ -2,7 +2,8 @@
   "name": "mis-reglas",
   "owner": { "name": "propietario" },
   "plugins": [
-    { "name": "control-contexto", "source": "./mods/control-contexto", "description": "Contexto usado en la barra de estado y aviso al pasar de 150 000 tokens" },
-    { "name": "aviso-modelo", "source": "./mods/aviso-modelo", "description": "Aviso si el mensaje pide código, dinero o datos y conviene Opus" }
+    { "name": "director", "source": "./mods/director", "description": "Recomienda modelo y /effort antes de cada mensaje (si falta o si sobra) y resume el estado al abrir sesión" },
+    { "name": "barra-informe", "source": "./mods/barra-informe", "description": "Barra de estado (modelo · effort, contexto de 150 000, rama, al día) y aviso de cierre antes de /compact" },
+    { "name": "freno-seguridad", "source": "./mods/freno-seguridad", "description": "Pide confirmación antes de push/merge a main, unir PR, publicar, Supabase y .env; bloquea push --force y commits con claves" }
   ]
 }

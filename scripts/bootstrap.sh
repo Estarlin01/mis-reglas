@@ -5,7 +5,7 @@
 #   git clone -q --depth 1 https://github.com/Estarlin01/mis-reglas /tmp/mis-reglas 2>/dev/null || git -C /tmp/mis-reglas pull -q; bash /tmp/mis-reglas/scripts/bootstrap.sh
 # Variables opcionales:
 #   MR_CODEX=1   instala Codex (@openai/codex) si falta
-#   MR_MODS=0    no instala los mods de Claude Code
+#   MR_MODS=0    no instala los mods de Claude Code (y, en una sesión, los apaga todos)
 set -u
 # Si se ejecuta por tubería (curl ... | bash) no hay ruta de script: se clona el repositorio a una carpeta temporal.
 FUENTE="${BASH_SOURCE[0]:-}"
@@ -60,7 +60,12 @@ fi
 # Mods de Claude Code (no fatal si falla).
 if [ "${MR_MODS:-1}" != "0" ] && command -v claude >/dev/null 2>&1; then
   claude plugin marketplace add "$RAIZ" >/dev/null 2>&1 || true
+  claude plugin marketplace update mis-reglas >/dev/null 2>&1 || true
+  # Mods retirados (sustituidos por director y barra-informe): se quitan si están; si no, no pasa nada.
   for m in control-contexto aviso-modelo; do
+    claude plugin uninstall "${m}@mis-reglas" --scope user >/dev/null 2>&1 && echo "  ok: retirado el mod $m"
+  done
+  for m in director barra-informe freno-seguridad; do
     if claude plugin install "${m}@mis-reglas" --scope user >/dev/null 2>&1; then echo "  ok: mod $m"; else echo "  aviso: no se pudo instalar el mod $m"; AVISOS=1; fi
   done
 fi
