@@ -12,6 +12,7 @@ Regla: solo se conserva lo que está en Git o en Notion. `~/.claude` y todo el c
 | Skills sueltas (liquid-glass, database-migrations, postgres-patterns, web-perimeter) | `mi-finanzas/.claude/skills/` |
 | Reinicios extra de Codex | `mi-finanzas/.claude/codex-reinicios.json` |
 | Comprobación de sesión y nivel de Codex | `mi-finanzas/scripts/comprobar-sesion.mjs`, `scripts/codex-nivel.mjs` |
+| Mods de Claude Code y sus pruebas | `mis-reglas/mods/`, `mis-reglas/pruebas/` |
 
 ## Fuera de Git (guardado en otro sitio)
 | Qué | Dónde | Riesgo |
@@ -24,8 +25,7 @@ Regla: solo se conserva lo que está en Git o en Notion. `~/.claude` y todo el c
 ## Perdido o sin terminar
 | Qué | Estado | Qué hacer |
 |---|---|---|
-| Mod `control-contexto` (barra de contexto, aviso a 150 000 tokens) | Recreado en `mods/` (28 nov) | Lo instala el script del entorno |
-| Mod `aviso-modelo` (aviso por palabras clave) | Recreado en `mods/` (28 nov) | Lo instala el script del entorno |
+| Mods `director`, `barra-informe`, `freno-seguridad` (sustituyen a `control-contexto` y `aviso-modelo`) | En la rama `claude/mods-copiloto` (7 dic), con PR | Unir a `main` con autorización; el script del entorno los instala y retira los viejos |
 | `~/.claude/CLAUDE.md` del Mac | Tiene una versión improvisada de 11 líneas | Cambiarla por la de `mis-reglas` (41 líneas) |
 | Commit `79e1950` (regla de recomendar e instalar plugins) | En la rama `claude/dazzling-goldberg-wjs3xv`, no en `main` | Unir a `main` con autorización |
 | Prueba del script en sesión nueva sin `mis-reglas` adjunto | Sin resultado | Repetir la prueba |

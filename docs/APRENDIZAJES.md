@@ -10,6 +10,8 @@ Formato: una línea, con fecha y de dónde salió. Solo lo que sirve en otros pr
 - (26 nov 2026) La sesión de Codex se pierde al cerrarse un contenedor nuevo: comprobar `codex login status` al empezar, antes de pedir un código.
 
 - (29 nov 2026) El flujo de Codex por niveles se copió entero de Mi Finanzas a Finca Plátano. Duplicar tablas en cada repo hace que un cambio de reglas llegue a un sitio y no a otro: lo común vive en `docs/ECONOMIA.md` y cada proyecto conserva solo lo propio.
+- (7 dic 2026) Un mod puede leer el modelo y el `/effort` reales de cada petición (`turn.step`) y el costo estimado (`$.session.usage`), y puede cambiar el effort o el modelo de una petición; en `claude -p` los mods de usuario cargan al empezar el primer turno, no con `/context` suelto.
+- (7 dic 2026) En expresiones regulares de JS, `\b` no reconoce letras con tilde («qué», «migración»): usar límites Unicode `(?<![\p{L}\p{N}_])…(?![\p{L}\p{N}_])` con la bandera `u`.
 
 ## Revisiones y calidad
 - (26 nov 2026) La revisión contra una base solo ve lo que está en commits: commit antes de revisar, y comparar contra `origin/<rama-base>`, no contra un `main` local viejo.

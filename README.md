@@ -24,14 +24,22 @@ Proyecto nuevo: `bash scripts/nuevo-proyecto.sh <carpeta> "<Nombre>"` crea `AGEN
 
 ## Mods (`mods/`)
 
-- `control-contexto`: contexto usado en la barra de estado; aviso al pasar de 150 000 tokens.
-- `aviso-modelo`: aviso si el mensaje parece código (Opus · medium) o dinero y datos (Opus · high). Solo avisa.
+Scripts locales: sin red, sin tokens, sin código de terceros. Nunca leen el contenido de `.env` ni guardan texto de los mensajes.
 
-Instalar (el script del entorno lo hace solo):
+- `director`: antes de cada mensaje compara el modelo y el `/effort` actuales con la tabla de `CLAUDE.md` y avisa si falta nivel o si sobra (ahorro). Sube el nivel de una tarea de código si toca `supabase/`, `.env*`, `netlify.toml`, scripts de publicación, el motor o pagos. Añade a Claude una línea corta (~30 tokens) con la recomendación y, al abrir sesión, un resumen de `CONTINUE.md`, la rama, los cambios sin commit y la siguiente tarea. Aprende qué avisos ignoras (solo cuenta claves y veces) y los muestra menos. Si el proyecto tiene `scripts/codex-nivel.mjs`, lo ejecuta sin argumentos al abrir sesión y solo lee su salida.
+- `barra-informe`: barra de estado con modelo · effort, contexto usado de 150 000, rama, `✓ al día` / `◐ pendiente` y costo estimado; cambia de símbolo y color al acercarse a 150 000. Al terminar una tarea dice «Ya puedes escribir /compact» o qué falta (CONTINUE.md, commit, push). Solo avisa.
+- `freno-seguridad`: pide confirmación antes de push o merge a `main`, `gh pr merge`, publicar en Netlify, desplegar funciones o aplicar migraciones en Supabase y editar `.env*`. Bloquea `git push --force` y los commits con claves o tokens (o con un `.env`). Aviso más fuerte si es de datos y el nivel es bajo.
+
+Interruptores (variables de entorno): `MR_MODS=0` apaga todos; `MR_DIRECTOR=0`, `MR_BARRA=0`, `MR_FRENO=0` apagan uno; `MR_ASCII=1` usa `[ok]`, `[!]`, `[x]` en lugar de ✓ ◐ ■; `MR_DIRECTOR_AUTO=1` deja que el Director suba solo el `/effort` (apagado por defecto); `MR_CODEX_NIVEL=0` no ejecuta `codex-nivel.mjs`.
+
+Instalar (el script del entorno lo hace solo, y retira los mods viejos `control-contexto` y `aviso-modelo`):
 
     claude plugin marketplace add <carpeta de mis-reglas>
-    claude plugin install control-contexto@mis-reglas --scope user
-    claude plugin install aviso-modelo@mis-reglas --scope user
+    claude plugin install director@mis-reglas --scope user
+    claude plugin install barra-informe@mis-reglas --scope user
+    claude plugin install freno-seguridad@mis-reglas --scope user
+
+Pruebas: `node --test pruebas/mods.test.ts` (lógica, contra un repo de mentira en `/tmp`) y `claude plugin test mods/<mod>` (los hooks dentro del motor).
 
 ## Base de conocimiento
 
