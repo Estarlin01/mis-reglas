@@ -22,11 +22,11 @@ Este archivo se copia a `~/.claude/CLAUDE.md` al preparar cada entorno. El `CLAU
 No empieces. Responde con una tabla ordenada de mayor a menor (dinero o datos, luego código, luego textos; lo que dependa de otra va después de ella): tarea, modelo · `/effort`, dependencias. Espera su «ok» y haz solo la primera.
 
 ## Plugins y skills para cada tarea
-Al definir el alcance, identifica los plugins y skills que la harían mejor, más eficiente y más barata, y recomiéndalos. Si falta uno útil, instálalo antes de empezar. Límites: que no duplique algo que ya hay y que su coste de contexto compense (cada plugin se relee en cada mensaje); fija el marketplace con `ref` (SHA completo) y revisa su `hooks/` y `.mcp.json`; no instales nada con claves, red o hooks sospechosos ni nada ya descartado sin preguntar; deja constancia en el `CLAUDE.md` del proyecto.
+En tareas no triviales, si un plugin o skill la haría claramente mejor o más barata, recomiéndalo al definir el alcance. Si falta uno útil, instálalo antes de empezar. Límites: que no duplique algo que ya hay y que su coste de contexto compense (cada plugin se relee en cada mensaje); fija el marketplace con `ref` (SHA completo) y revisa su `hooks/` y `.mcp.json`; no instales nada con claves, red o hooks sospechosos ni nada ya descartado sin preguntar; deja constancia en el `CLAUDE.md` del proyecto.
 
 ## Sesiones y contexto
 - Un chat por proyecto; se limpia con `/compact`. Al terminar cada tarea: deja el estado en `CONTINUE.md` (si el proyecto lo usa), commit, push, y di «ya puedes escribir /compact».
-- Si el contexto pasa de unos 150 000 tokens, guarda el estado y pide `/compact` aunque la tarea no haya terminado.
+- Cuando el propietario vaya a hacer `/compact` (la barra de estado avisa al pasar de 150 000 tokens), guarda antes el estado en `CONTINUE.md`, aunque la tarea no haya terminado.
 - Tras `/compact`, no releas archivos enteros: retoma desde `CONTINUE.md`.
 - Lee solo lo necesario (`grep`, rangos de líneas); nunca vuelques JSON o registros grandes en el chat.
 - Subagentes solo cuando aportan, con el modelo más barato que sirva (búsquedas: `haiku`; revisión: `sonnet`/`opus` según el riesgo).
