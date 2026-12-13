@@ -31,6 +31,12 @@ En tareas no triviales, si un plugin o skill la haría claramente mejor o más b
 - Lee solo lo necesario (`grep`, rangos de líneas); nunca vuelques JSON o registros grandes en el chat.
 - Subagentes solo cuando aportan, con el modelo más barato que sirva (búsquedas: `haiku`; revisión: `sonnet`/`opus` según el riesgo).
 
+## Límite de esfuerzo y cuota (13 dic 2026, tras gastar casi un día en revisiones sin fin)
+- Máximo 3 rondas de revisión por tarea; una más, solo con permiso del propietario.
+- Si los hallazgos ya solo salen con código rebuscado o deliberadamente raro, se cierra y se documenta como límite. No se persiguen garantías absolutas.
+- Antes de lanzar más de 2 subagentes Opus `xhigh` seguidos, avisa del gasto estimado y espera su «ok».
+- Si una tarea pasa de unas 3 horas sin cerrarse, para e informa al propietario. «Haz lo que necesites» no anula estos límites.
+
 ## Seguridad y autorización
 - Nunca datos reales (saldos, movimientos, claves) en Git ni enviados a servicios externos sin permiso.
 - Commit y push solo a la rama de trabajo. Pide autorización para unir a `main`, publicar o tocar servicios reales.

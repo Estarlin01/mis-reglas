@@ -39,3 +39,4 @@ Formato: una línea, con fecha y de dónde salió. Solo lo que sirve en otros pr
 - (16 nov 2026) Claude y ChatGPT no comparten conversaciones; sin un registro común, una IA trabaja con información vieja o rehace lo de la otra. La Bitácora de Notion es ese registro.
 - Cada entrada debe poder leerse sola: qué cambió, por qué, qué se verificó, qué queda y qué debe saber la otra IA. Marcar **Confirmado** solo con evidencia.
 - Ambas IAs deben cuestionar decisiones cuando vean una alternativa mejor, no solo ejecutar.
+- (13 dic 2026) Revisar «hasta que no queden hallazgos» con un revisor adversario no termina nunca: siempre encuentra otra rareza. En Finca Plátano se fueron 12 tandas y gran parte de la cuota semanal en la red de transacciones. Límite: 3 rondas y cerrar cuando los hallazgos solo salgan con código rebuscado.
