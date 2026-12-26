@@ -34,6 +34,12 @@ Por qué (medido el 29 nov 2026): Sol `high` rinde como Opus `high` o algo más 
 - Si Codex responde «usage limit»: no reintentes; revisa con los agentes de `pr-review-toolkit` y dilo en el informe.
 - Herramienta: `node scripts/codex-nivel.mjs` (en los proyectos que la tienen) lee la cuota en `~/.codex/sessions`, sugiere nivel y modo.
 
+## Minutos de GitHub Actions y publicaciones
+- Los proyectos privados de una misma cuenta comparten lo incluido al mes: en GitHub Free, 12 USD, unos 2 000 minutos en Linux a 0,006 USD el minuto (documentación de GitHub, 25 dic 2026). Los repositorios públicos no gastan.
+- Sin tarjeta, al acabarse se bloquean las pruebas de **todos** los proyectos privados hasta el siguiente ciclo, y con ellas la publicación si depende de ellas. El aviso habla de «payments have failed or your spending limit»: no significa que haya una deuda. Reintentar no sirve.
+- Flujos de trabajo (`.github/workflows`), al crear o revisar uno: que se ejecute en el PR y en `main`, no en cada push de cada rama; `concurrency` con `cancel-in-progress` en los PR (nunca en el trabajo que publica); sin pruebas pesadas para cambios solo de documentación, salvo que la revisión sea obligatoria para unir; cachés de dependencias. Es un cambio de publicación (nivel 4): va en su propio PR.
+- No se quitan pruebas para ahorrar: se quitan ejecuciones repetidas.
+
 ## Trampas medidas
 - `review` y `adversarial-review` **gastan cuota sin dejar registro**: tras varias, la lectura se queda corta (la ventana de 5 h se agotó tras 4 revisiones con Astra).
 - No encadenes rondas de revisión por detalles menores: una ronda completa, verificar las correcciones, y lo menor queda como pendiente.

@@ -32,6 +32,12 @@ Este archivo se copia a `~/.codex/AGENTS.md` al preparar cada entorno. El `AGENT
 - Si aparece «usage limit», no reintentes: dilo en el informe y deja el estado guardado.
 - Cerca de la renovación de la cuota se puede gastar sin miedo; lo no usado se pierde.
 
+## No gastar sin necesidad (26 dic 2026)
+- Vale para los minutos de GitHub Actions, las publicaciones y cualquier servicio de pago. Se ahorra en repeticiones, nunca en pruebas.
+- Prueba en local y agrupa los push: con un PR abierto, cada uno repite todas las pruebas. Un PR y una publicación por tarea terminada.
+- Si las pruebas de GitHub fallan, busca la causa antes de repetirlas. Si el aviso es de pago o de límite de gasto, no reintentes: dilo y espera.
+- Nada que cueste dinero sin decir antes cuánto y esperar el «ok» del propietario.
+
 ## Al terminar
 - Actualiza el estado en `CONTINUE.md`, haz commit y push a tu rama.
 - Si el cambio es importante, regístralo en la Bitácora del ecosistema de Notion (qué cambió, por qué, qué se verificó, qué queda pendiente, qué debe saber la otra IA). Si no tienes acceso a Notion, deja ese texto listo en tu informe.
