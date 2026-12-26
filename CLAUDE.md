@@ -37,6 +37,13 @@ En tareas no triviales, si un plugin o skill la haría claramente mejor o más b
 - Antes de lanzar más de 2 subagentes Opus `xhigh` seguidos, avisa del gasto estimado y espera su «ok».
 - Si una tarea pasa de unas 3 horas sin cerrarse, para e informa al propietario. «Haz lo que necesites» no anula estos límites.
 
+## No gastar sin necesidad (26 dic 2026)
+Vale para los minutos de GitHub Actions, las publicaciones y cualquier servicio de pago. Se ahorra en repeticiones, nunca en pruebas. Detalle: `mis-reglas/docs/ECONOMIA.md`.
+- Haz commit cuando quieras, pero prueba en local y agrupa: con un PR abierto, cada push repite todas las pruebas. El PR se abre al cerrar la tarea, no antes.
+- Un PR y una publicación por tarea terminada; junta los cambios pequeños en uno.
+- Si las pruebas de GitHub fallan, busca la causa antes de repetirlas. Si el aviso es de pago o de límite de gasto, no reintentes: díselo al propietario y espera.
+- Nada que cueste dinero (planes, tarjetas, servicios, tareas programadas frecuentes) sin decir antes cuánto cuesta y esperar su «ok».
+
 ## Seguridad y autorización
 - Nunca datos reales (saldos, movimientos, claves) en Git ni enviados a servicios externos sin permiso.
 - Commit y push solo a la rama de trabajo. Pide autorización para unir a `main`, publicar o tocar servicios reales.
